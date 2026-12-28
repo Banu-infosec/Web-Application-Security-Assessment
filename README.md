@@ -1,9 +1,7 @@
 # Web Application Security Assessment
 
 ## Project Overview
-This beginner-level web application security assessment was performed on OWASP Juice Shop, an intentionally vulnerable web application used for cybersecurity practice.
-
-The objective was to understand web application security testing, inspect HTTP traffic, identify potential security weaknesses, and review scanner findings.
+Beginner-level web application security assessment performed on OWASP Juice Shop in a local lab to inspect HTTP traffic, review scanner alerts, and practise basic validation.
 
 ## Lab Environment
 - **Target:** OWASP Juice Shop (local lab)
@@ -15,27 +13,33 @@ The objective was to understand web application security testing, inspect HTTP t
 - Performed basic reconnaissance using Nmap.
 - Inspected HTTP requests and responses using Burp Suite.
 - Captured and examined network traffic using Wireshark.
-- Performed automated web application scanning using OWASP ZAP.
-- Reviewed ZAP alerts and generated an HTML scan report.
-- Manually tested selected inputs and reviewed server responses.
-- Checked HTTP security headers, including Content Security Policy.
+- Performed automated web application scanning using OWASP ZAP, reviewed alerts, and exported `Juice-Shop-ZAP-Final-Scan.html`.
+- Manually tested selected inputs, checked response headers (including CSP), and reviewed server responses.
 
 ## Key Observations
-- The application returned database error messages for selected unusual search inputs.
-- The Content-Security-Policy header was absent from the inspected root response.
-- ZAP reported additional security alerts that require context and manual validation.
-
-**Note:** Scanner alerts are not automatically confirmed vulnerabilities. We reviewed findings with their risk and confidence levels.
+- Unusual search inputs triggered database error messages.
+- `Content-Security-Policy` was absent from the inspected root response.
+- ZAP reported additional alerts requiring context and manual validation (scanner alerts are not automatically confirmed vulnerabilities).
 
 ## Evidence
-Screenshots and the ZAP HTML report are organized in the project folders.
+- `02-Lab-Setup/`, `03-Reconnaissance/`, `04-Burp-Suite/`, `05-Wireshark/`, `06-OWASP-ZAP/`, `08-Vulnerability-Evidence/`
+- `Juice-Shop-ZAP-Final-Scan.html`
 
 ## Learning Outcomes
-- Basic web application reconnaissance.
-- Understanding HTTP requests and responses.
-- Using common web security testing tools.
-- Reviewing automated scan results.
-- Understanding the importance of manual validation and security headers.
+- Basic reconnaissance, HTTP inspection, packet capture, automated scanning, header checks, and manual validation.
 
-## Disclaimer
-This project was performed in a local, intentionally vulnerable practice environment for educational purposes only.
+## Repository Structure
+```text
+Web-Application-Security-Assessment/
+├── 01-Project-Documentation/
+├── 02-Lab-Setup/
+├── 03-Reconnaissance/
+├── 04-Burp-Suite/
+├── 05-Wireshark/
+├── 06-OWASP-ZAP/
+│   └── Juice-Shop-ZAP-Final-Scan.html
+├── 07-API-Assessment/
+├── 08-Vulnerability-Evidence/
+├── 09-Remediation-Retesting/
+├── 10-Final-Report/
+└── 11-GitHub/
