@@ -1,45 +1,62 @@
 # Web Application Security Assessment
 
 ## Project Overview
-Beginner-level web application security assessment performed on OWASP Juice Shop in a local lab to inspect HTTP traffic, review scanner alerts, and practise basic validation.
+
+A beginner-level web application security assessment performed on OWASP Juice Shop in a local lab. The project focused on reconnaissance, HTTP traffic inspection, network traffic analysis, automated security scanning, and manual validation of selected observations.
 
 ## Lab Environment
+
 - **Target:** OWASP Juice Shop (local lab)
-- **Operating System:** Windows 10 and Kali Linux
+- **Operating Systems:** Windows 10 and Kali Linux
 - **Tools:** Nmap, Burp Suite Community Edition, Wireshark, OWASP ZAP, cURL
 
 ## Practical Work Performed
+
 - Set up and accessed OWASP Juice Shop locally.
 - Performed basic reconnaissance using Nmap.
-- Inspected HTTP requests and responses using Burp Suite.
+- Inspected HTTP requests and responses using Burp Suite Community Edition.
 - Captured and examined network traffic using Wireshark.
-- Performed automated web application scanning using OWASP ZAP, reviewed alerts, and exported `Juice-Shop-ZAP-Final-Scan.html`.
-- Manually tested selected inputs, checked response headers (including CSP), and reviewed server responses.
+- Performed automated web application scanning using OWASP ZAP.
+- Reviewed ZAP alerts and exported the final scan report.
+- Manually tested selected inputs and examined server responses.
+- Checked HTTP response headers, including Content-Security-Policy.
 
 ## Key Observations
-- Unusual search inputs triggered database error messages.
-- `Content-Security-Policy` was absent from the inspected root response.
-- ZAP reported additional alerts requiring context and manual validation (scanner alerts are not automatically confirmed vulnerabilities).
 
-## Evidence
-- `02-Lab-Setup/`, `03-Reconnaissance/`, `04-Burp-Suite/`, `05-Wireshark/`, `06-OWASP-ZAP/`, `08-Vulnerability-Evidence/`
-- `Juice-Shop-ZAP-Final-Scan.html`
+- Unusual search input triggered a database error response during testing.
+- The inspected root response did not include a Content-Security-Policy header.
+- OWASP ZAP reported additional alerts, including observations requiring manual validation and contextual review.
+- Scanner alerts were treated as findings requiring validation rather than automatically confirmed vulnerabilities.
+
+## Repository Evidence
+
+| Folder | Contents |
+|---|---|
+| `03-Reconnaissance/` | Nmap scan evidence |
+| `04-Burp-Suite/` | HTTP request and response inspection screenshots |
+| `05-Wireshark/` | Network traffic capture evidence |
+| `06-OWASP-ZAP/` | ZAP screenshots and exported HTML scan report |
+| `08-Vulnerability-Evidence/` | SQL injection validation and CSP header evidence |
+| `Report/` | Final assessment report (DOCX) |
+
+## Main Scan Report
+
+`06-OWASP-ZAP/Juice-Shop-ZAP-Final-Scan.html`
 
 ## Learning Outcomes
-- Basic reconnaissance, HTTP inspection, packet capture, automated scanning, header checks, and manual validation.
 
-## Repository Structure
-```text
-Web-Application-Security-Assessment/
-├── 01-Project-Documentation/
-├── 02-Lab-Setup/
-├── 03-Reconnaissance/
-├── 04-Burp-Suite/
-├── 05-Wireshark/
-├── 06-OWASP-ZAP/
-│   └── Juice-Shop-ZAP-Final-Scan.html
-├── 07-API-Assessment/
-├── 08-Vulnerability-Evidence/
-├── 09-Remediation-Retesting/
-├── 10-Final-Report/
-└── 11-GitHub/
+- Basic web application reconnaissance.
+- HTTP request and response analysis.
+- Network traffic capture and inspection.
+- Automated vulnerability scanning.
+- Manual validation of selected security observations.
+- Understanding the importance of verifying scanner alerts before reporting vulnerabilities.
+
+## Limitations
+
+- Testing was performed in a local lab environment.
+- Only selected inputs and observations were manually validated.
+- No claim of complete application security coverage is made.
+
+## Final Report
+See Report/Web-Application-Security-Assessment-Final-Report.docx for the detailed assessment report.
